@@ -12,127 +12,95 @@ var tracerContextKey = contextKey("tracer")
 
 // Ptr returns a pointer to the given value of any type.
 func Ptr[T any](v T) *T {
-	return &v
+	_ = "STUB: not implemented"
+
+	// StringP returns a pointer of a string variable
+	return nil
 }
 
-// StringP returns a pointer of a string variable
 func StringP(value string) *string {
-	return &value
+	_ = "STUB: not implemented"
+
+	// PString returns a string value from a pointer
+	return nil
 }
 
-// PString returns a string value from a pointer
-func PString(value *string) string {
-	if value == nil {
-		return ""
-	}
-	return *value
-}
+func PString(value *string) string { _ = "STUB: not implemented"; return "" }
 
 // BoolP returns a pointer of a boolean variable
 func BoolP(value bool) *bool {
-	return &value
+	_ = "STUB: not implemented"
+
+	// PBool returns a boolean value from a pointer
+	return nil
 }
 
-// PBool returns a boolean value from a pointer
-func PBool(value *bool) bool {
-	if value == nil {
-		return false
-	}
-	return *value
-}
+func PBool(value *bool) bool { _ = "STUB: not implemented"; return false }
 
 // IntP returns a pointer of an integer variable
 func IntP(value int) *int {
-	return &value
+	_ = "STUB: not implemented"
+
+	// Int32P returns a pointer of an int32 variable
+	return nil
 }
 
-// Int32P returns a pointer of an int32 variable
 func Int32P(value int32) *int32 {
-	return &value
+	_ = "STUB: not implemented"
+
+	// Int64P returns a pointer of an int64 variable
+	return nil
 }
 
-// Int64P returns a pointer of an int64 variable
 func Int64P(value int64) *int64 {
-	return &value
+	_ = "STUB: not implemented"
+
+	// PInt returns an integer value from a pointer
+	return nil
 }
 
-// PInt returns an integer value from a pointer
-func PInt(value *int) int {
-	if value == nil {
-		return 0
-	}
-	return *value
-}
+func PInt(value *int) int { _ = "STUB: not implemented"; return 0 }
 
 // PInt32 returns an int32 value from a pointer
-func PInt32(value *int32) int32 {
-	if value == nil {
-		return 0
-	}
-	return *value
-}
+func PInt32(value *int32) int32 { _ = "STUB: not implemented"; return 0 }
 
 // PInt64 returns an int64 value from a pointer
-func PInt64(value *int64) int64 {
-	if value == nil {
-		return 0
-	}
-	return *value
-}
+func PInt64(value *int64) int64 { _ = "STUB: not implemented"; return 0 }
 
 // Float32P returns a pointer of a float32 variable
 func Float32P(value float32) *float32 {
-	return &value
+	_ = "STUB: not implemented"
+
+	// Float64P returns a pointer of a float64 variable
+	return nil
 }
 
-// Float64P returns a pointer of a float64 variable
 func Float64P(value float64) *float64 {
-	return &value
+	_ = "STUB: not implemented"
+
+	// PFloat32 returns a float32 value from a pointer
+	return nil
 }
 
-// PFloat32 returns a float32 value from a pointer
-func PFloat32(value *float32) float32 {
-	if value == nil {
-		return 0
-	}
-	return *value
-}
+func PFloat32(value *float32) float32 { _ = "STUB: not implemented"; return 0 }
 
 // PFloat64 returns a float64 value from a pointer
-func PFloat64(value *float64) float64 {
-	if value == nil {
-		return 0
-	}
-	return *value
-}
+func PFloat64(value *float64) float64 { _ = "STUB: not implemented"; return 0 }
 
 // NilOrEmpty returns true if string pointer is nil or the string is empty.
-func NilOrEmpty(value *string) bool {
-	return value == nil || len(*value) == 0
-}
+func NilOrEmpty(value *string) bool { _ = "STUB: not implemented"; return false }
 
 // NilOrEmptyArray returns true if the slice is empty or its first element is an empty string.
-func NilOrEmptyArray(value []string) bool {
-	if len(value) == 0 {
-		return true
-	}
-	return value[0] == ""
-}
+func NilOrEmptyArray(value []string) bool { _ = "STUB: not implemented"; return false }
 
 // PStringSlice returns the slice as-is, or an empty slice if nil.
-func PStringSlice(value []string) []string {
-	if value == nil {
-		return []string{}
-	}
-	return value
-}
+func PStringSlice(value []string) []string { _ = "STUB: not implemented"; return nil }
 
 // NilOrEmptySlice returns true if the slice is nil or empty.
-func NilOrEmptySlice(value []string) bool {
-	return len(value) == 0
-}
+func NilOrEmptySlice(value []string) bool { _ = "STUB: not implemented"; return false }
 
 // WithTracer generates a context that has a tracer attached
 func WithTracer(ctx context.Context, tracer opentracing.Tracer) context.Context {
-	return context.WithValue(ctx, tracerContextKey, tracer)
+	_ = "STUB: not implemented"
+	return *new(context.Context)
 }

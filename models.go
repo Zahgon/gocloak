@@ -1,12 +1,6 @@
 package gocloak
 
 import (
-	"bytes"
-	"encoding/json"
-	"reflect"
-	"strconv"
-	"strings"
-
 	"github.com/golang-jwt/jwt/v5"
 )
 
@@ -17,80 +11,46 @@ import (
 // "string" tag allows to convert the non-string fields of a structure to map[string]string.
 // "omitempty" allows to skip the fields with default values.
 func GetQueryParams(s any) (map[string]string, error) {
-	// if obj, ok := s.(GetGroupsParams); ok {
-	// 	obj.OnMarshal()
-	// 	s = obj
-	// }
-	b, err := json.Marshal(s)
-	if err != nil {
-		return nil, err
-	}
-	var res map[string]string
-	err = json.Unmarshal(b, &res)
-	if err != nil {
-		return nil, err
-	}
-	return res, nil
+	_ = "STUB: not implemented"
+	//	if obj, ok := s.(GetGroupsParams); ok {
+	//		obj.OnMarshal()
+	//		s = obj
+	//	}
+	return nil, nil
 }
 
 // StringOrArray represents a value that can either be a string or an array of strings
 type StringOrArray []string
 
 // UnmarshalJSON unmarshals a string or an array object from a JSON array or a JSON string
-func (s *StringOrArray) UnmarshalJSON(data []byte) error {
-	if len(data) > 1 && data[0] == '[' {
-		var obj []string
-		if err := json.Unmarshal(data, &obj); err != nil {
-			return err
-		}
-		*s = StringOrArray(obj)
-		return nil
-	}
-
-	var obj string
-	if err := json.Unmarshal(data, &obj); err != nil {
-		return err
-	}
-	*s = StringOrArray([]string{obj})
-	return nil
-}
+func (s *StringOrArray) UnmarshalJSON(data []byte) error { _ = "STUB: not implemented"; return nil }
 
 // MarshalJSON converts the array of strings to a JSON array or JSON string if there is only one item in the array
-func (s *StringOrArray) MarshalJSON() ([]byte, error) {
-	if len(*s) == 1 {
-		return json.Marshal([]string(*s)[0])
-	}
-	return json.Marshal([]string(*s))
-}
+func (s *StringOrArray) MarshalJSON() ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }
 
 // EnforcedString can be used when the expected value is string but Keycloak in some cases gives you mixed types
 type EnforcedString string
 
 // UnmarshalJSON modify data as string before json unmarshal
 func (s *EnforcedString) UnmarshalJSON(data []byte) error {
-	if data[0] != '"' {
-		// Escape unescaped quotes
-		data = bytes.ReplaceAll(data, []byte(`"`), []byte(`\"`))
-		data = bytes.ReplaceAll(data, []byte(`\\"`), []byte(`\"`))
+	_ = "STUB: not implemented"
 
-		// Wrap data in quotes
-		data = append([]byte(`"`), data...)
-		data = append(data, []byte(`"`)...)
-	}
-
-	var val string
-	err := json.Unmarshal(data, &val)
-	*s = EnforcedString(val)
-	return err
+	// Escape unescaped quotes
+	return nil
 }
+
+// Wrap data in quotes
 
 // MarshalJSON return json marshal
 func (s *EnforcedString) MarshalJSON() ([]byte, error) {
-	return json.Marshal(*s)
+	_ = "STUB: not implemented"
+	return nil,
+
+		// APIErrType is a field containing more specific API error types
+		// that may be checked by the receiver.
+		nil
 }
 
-// APIErrType is a field containing more specific API error types
-// that may be checked by the receiver.
 type APIErrType string
 
 const (
@@ -105,17 +65,7 @@ const (
 
 // ParseAPIErrType is a convenience method for returning strongly
 // typed API errors.
-func ParseAPIErrType(err error) APIErrType {
-	if err == nil {
-		return APIErrTypeUnknown
-	}
-	switch {
-	case strings.Contains(err.Error(), "invalid_grant"):
-		return APIErrTypeInvalidGrant
-	default:
-		return APIErrTypeUnknown
-	}
-}
+func ParseAPIErrType(err error) APIErrType { _ = "STUB: not implemented"; return *new(APIErrType) }
 
 // APIError holds message and statusCode for api errors
 type APIError struct {
@@ -125,9 +75,7 @@ type APIError struct {
 }
 
 // Error stringifies the APIError
-func (apiError APIError) Error() string {
-	return apiError.Message
-}
+func (apiError APIError) Error() string { _ = "STUB: not implemented"; return "" }
 
 // CertResponseKey is returned by the certs endpoint.
 // JSON Web Key structure is described here:
@@ -366,14 +314,8 @@ type GetChildGroupsParams struct {
 // MarshalJSON is a custom json marshaling function to automatically set the Full and BriefRepresentation properties
 // for backward compatibility
 func (obj GetGroupsParams) MarshalJSON() ([]byte, error) {
-	type Alias GetGroupsParams
-	a := (Alias)(obj)
-	if a.BriefRepresentation != nil {
-		a.Full = BoolP(!*a.BriefRepresentation)
-	} else if a.Full != nil {
-		a.BriefRepresentation = BoolP(!*a.Full)
-	}
-	return json.Marshal(a)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 // CompositesRepresentation represents the composite roles of a role
@@ -945,10 +887,8 @@ type AuthorizationParameters struct {
 
 // FormData returns a map of options to be used in SetFormData function
 func (p *AuthorizationParameters) FormData() map[string]string {
-	m, _ := json.Marshal(p)
-	var res map[string]string
-	_ = json.Unmarshal(m, &res)
-	return res
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // AuthorizationResponse represents the response to an authorization request.
@@ -980,25 +920,9 @@ type TokenOptions struct {
 }
 
 // FormData returns a map of options to be used in SetFormData function
-func (t *TokenOptions) FormData() map[string]string {
-	if !NilOrEmptySlice(t.Scopes) {
-		t.Scope = StringP(strings.Join(t.Scopes, " "))
-	}
+func (t *TokenOptions) FormData() map[string]string { _ = "STUB: not implemented"; return nil }
 
-	if !NilOrEmptySlice(t.ResponseTypes) {
-		t.ResponseType = StringP(strings.Join(t.ResponseTypes, " "))
-	}
-
-	if NilOrEmpty(t.ResponseType) {
-		t.ResponseType = StringP("token")
-	}
-
-	m, _ := json.Marshal(t) //nolint:gosec
-	var res map[string]string
-	_ = json.Unmarshal(m, &res)
-
-	return res
-}
+//nolint:gosec
 
 // RequestingPartyTokenOptions represents the options to obtain a requesting party token
 type RequestingPartyTokenOptions struct {
@@ -1019,49 +943,16 @@ type RequestingPartyTokenOptions struct {
 }
 
 // FormData returns a map of options to be used in SetFormData function
-func (t *RequestingPartyTokenOptions) FormData() map[string]string { //nolint:gocognit // can be fixed later
-	if NilOrEmpty(t.GrantType) { // required grant type for RPT
-		t.GrantType = StringP("urn:ietf:params:oauth:grant-type:uma-ticket")
-	}
-
-	if t.ResponseIncludeResourceName == nil { // defaults to true if no value set
-		t.ResponseIncludeResourceName = BoolP(true)
-	}
-
-	res := make(map[string]string)
-	v := reflect.ValueOf(t).Elem()
-	typeOf := v.Type()
-
-	for i := 0; i < v.NumField(); i++ {
-		field := v.Field(i)
-		fieldType := typeOf.Field(i)
-		jsonTag := fieldType.Tag.Get("json")
-		if jsonTag == "-" {
-			continue
-		}
-
-		jsonName := strings.Split(jsonTag, ",")[0]
-		if jsonName == "" {
-			jsonName = fieldType.Name
-		}
-
-		switch field.Kind() {
-		case reflect.Ptr: //nolint
-			if !field.IsNil() {
-				switch field.Elem().Kind() {
-				case reflect.String:
-					res[jsonName] = field.Elem().String()
-				case reflect.Bool:
-					res[jsonName] = strconv.FormatBool(field.Elem().Bool())
-				case reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64:
-					res[jsonName] = strconv.FormatUint(field.Elem().Uint(), 10)
-				}
-			}
-		}
-
-	}
-	return res
+func (t *RequestingPartyTokenOptions) FormData() map[string]string {
+	_ = "STUB: not implemented" //nolint:gocognit // can be fixed later
+	return nil
 }
+
+// required grant type for RPT
+
+// defaults to true if no value set
+
+//nolint
 
 // RequestingPartyPermission is returned by request party token with response type set to "permissions"
 type RequestingPartyPermission struct {
@@ -1542,10 +1433,8 @@ type OrganizationInviteUserParams struct {
 
 // FormData returns form data for a given OrganizationInviteUserParams
 func (v *OrganizationInviteUserParams) FormData() map[string]string {
-	m, _ := json.Marshal(v)
-	var res map[string]string
-	_ = json.Unmarshal(m, &res)
-	return res
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // MembershipType represent the membership type of an organization member.
@@ -1679,14 +1568,7 @@ type OrganizationInvitationRepresentation struct {
 }
 
 // prettyStringStruct returns struct formatted into pretty string
-func prettyStringStruct(t any) string {
-	json, err := json.MarshalIndent(t, "", "\t")
-	if err != nil {
-		return ""
-	}
-
-	return string(json)
-}
+func prettyStringStruct(t any) string { _ = "STUB: not implemented"; return "" }
 
 // UserProfileAttribute represents a user profile attribute
 type UserProfileAttribute struct {
@@ -1746,106 +1628,124 @@ const (
 )
 
 // Stringer implementations for all struct types
-func (v *CertResponseKey) String() string                           { return prettyStringStruct(v) }
-func (v *CertResponse) String() string                              { return prettyStringStruct(v) }
-func (v *IssuerResponse) String() string                            { return prettyStringStruct(v) }
-func (v *ResourcePermission) String() string                        { return prettyStringStruct(v) }
-func (v *PermissionResource) String() string                        { return prettyStringStruct(v) }
-func (v *PermissionScope) String() string                           { return prettyStringStruct(v) }
-func (v *IntroSpectTokenResult) String() string                     { return prettyStringStruct(v) }
-func (v *User) String() string                                      { return prettyStringStruct(v) }
-func (v *SetPasswordRequest) String() string                        { return prettyStringStruct(v) }
-func (v *Component) String() string                                 { return prettyStringStruct(v) }
-func (v *KeyStoreConfig) String() string                            { return prettyStringStruct(v) }
-func (v *ActiveKeys) String() string                                { return prettyStringStruct(v) }
-func (v *Key) String() string                                       { return prettyStringStruct(v) }
-func (v *Attributes) String() string                                { return prettyStringStruct(v) }
-func (v *Access) String() string                                    { return prettyStringStruct(v) }
-func (v *UserGroup) String() string                                 { return prettyStringStruct(v) }
-func (v *GetUsersParams) String() string                            { return prettyStringStruct(v) }
-func (v *GetComponentsParams) String() string                       { return prettyStringStruct(v) }
-func (v *ExecuteActionsEmail) String() string                       { return prettyStringStruct(v) }
-func (v *Group) String() string                                     { return prettyStringStruct(v) }
-func (v *GroupsCount) String() string                               { return prettyStringStruct(v) }
-func (obj *GetGroupsParams) String() string                         { return prettyStringStruct(obj) }
-func (v *CompositesRepresentation) String() string                  { return prettyStringStruct(v) }
-func (v *Role) String() string                                      { return prettyStringStruct(v) }
-func (v *GetRoleParams) String() string                             { return prettyStringStruct(v) }
-func (v *ClientMappingsRepresentation) String() string              { return prettyStringStruct(v) }
-func (v *MappingsRepresentation) String() string                    { return prettyStringStruct(v) }
-func (v *ClientScope) String() string                               { return prettyStringStruct(v) }
-func (v *ClientScopeAttributes) String() string                     { return prettyStringStruct(v) }
-func (v *ProtocolMappers) String() string                           { return prettyStringStruct(v) }
-func (v *ProtocolMappersConfig) String() string                     { return prettyStringStruct(v) }
-func (v *Client) String() string                                    { return prettyStringStruct(v) }
-func (v *ResourceServerRepresentation) String() string              { return prettyStringStruct(v) }
-func (v *RoleDefinition) String() string                            { return prettyStringStruct(v) }
-func (v *PolicyRepresentation) String() string                      { return prettyStringStruct(v) }
-func (v *RolePolicyRepresentation) String() string                  { return prettyStringStruct(v) }
-func (v *JSPolicyRepresentation) String() string                    { return prettyStringStruct(v) }
-func (v *ClientPolicyRepresentation) String() string                { return prettyStringStruct(v) }
-func (v *TimePolicyRepresentation) String() string                  { return prettyStringStruct(v) }
-func (v *UserPolicyRepresentation) String() string                  { return prettyStringStruct(v) }
-func (v *AggregatedPolicyRepresentation) String() string            { return prettyStringStruct(v) }
-func (v *GroupPolicyRepresentation) String() string                 { return prettyStringStruct(v) }
-func (v *GroupDefinition) String() string                           { return prettyStringStruct(v) }
-func (v *ResourceRepresentation) String() string                    { return prettyStringStruct(v) }
-func (v *ResourceOwnerRepresentation) String() string               { return prettyStringStruct(v) }
-func (v *ScopeRepresentation) String() string                       { return prettyStringStruct(v) }
-func (v *ProtocolMapperRepresentation) String() string              { return prettyStringStruct(v) }
-func (v *GetClientsParams) String() string                          { return prettyStringStruct(v) }
-func (v *UserInfoAddress) String() string                           { return prettyStringStruct(v) }
-func (v *UserInfo) String() string                                  { return prettyStringStruct(v) }
-func (v *RolesRepresentation) String() string                       { return prettyStringStruct(v) }
-func (v *RealmRepresentation) String() string                       { return prettyStringStruct(v) }
-func (v *MultiValuedHashMap) String() string                        { return prettyStringStruct(v) }
-func (t *TokenOptions) String() string                              { return prettyStringStruct(t) }
-func (t *RequestingPartyTokenOptions) String() string               { return prettyStringStruct(t) }
-func (v *RequestingPartyPermission) String() string                 { return prettyStringStruct(v) }
-func (v *UserSessionRepresentation) String() string                 { return prettyStringStruct(v) }
-func (v *SystemInfoRepresentation) String() string                  { return prettyStringStruct(v) }
-func (v *MemoryInfoRepresentation) String() string                  { return prettyStringStruct(v) }
-func (v *ServerInfoRepresentation) String() string                  { return prettyStringStruct(v) }
-func (v *FederatedIdentityRepresentation) String() string           { return prettyStringStruct(v) }
-func (v *IdentityProviderRepresentation) String() string            { return prettyStringStruct(v) }
-func (v *GetResourceParams) String() string                         { return prettyStringStruct(v) }
-func (v *GetScopeParams) String() string                            { return prettyStringStruct(v) }
-func (v *GetPolicyParams) String() string                           { return prettyStringStruct(v) }
-func (v *GetPermissionParams) String() string                       { return prettyStringStruct(v) }
-func (v *GetUsersByRoleParams) String() string                      { return prettyStringStruct(v) }
-func (v *PermissionRepresentation) String() string                  { return prettyStringStruct(v) }
-func (v *CreatePermissionTicketParams) String() string              { return prettyStringStruct(v) }
-func (v *PermissionTicketDescriptionRepresentation) String() string { return prettyStringStruct(v) }
-func (v *AccessRepresentation) String() string                      { return prettyStringStruct(v) }
-func (v *PermissionTicketResponseRepresentation) String() string    { return prettyStringStruct(v) }
-func (v *PermissionTicketRepresentation) String() string            { return prettyStringStruct(v) }
-func (v *PermissionTicketPermissionRepresentation) String() string  { return prettyStringStruct(v) }
-func (v *PermissionGrantParams) String() string                     { return prettyStringStruct(v) }
-func (v *PermissionGrantResponseRepresentation) String() string     { return prettyStringStruct(v) }
-func (v *GetUserPermissionParams) String() string                   { return prettyStringStruct(v) }
-func (v *ResourcePolicyRepresentation) String() string              { return prettyStringStruct(v) }
-func (v *GetResourcePoliciesParams) String() string                 { return prettyStringStruct(v) }
-func (v *CredentialRepresentation) String() string                  { return prettyStringStruct(v) }
-func (v *RequiredActionProviderRepresentation) String() string      { return prettyStringStruct(v) }
-func (v *BruteForceStatus) String() string                          { return prettyStringStruct(v) }
-func (v *GetClientUserSessionsParams) String() string               { return prettyStringStruct(v) }
-func (v *GetOrganizationsParams) String() string                    { return prettyStringStruct(v) }
-func (v *OrganizationInviteUserParams) String() string              { return prettyStringStruct(v) }
-func (v *GetMembersParams) String() string                          { return prettyStringStruct(v) }
-func (v *MembershipType) String() string                            { return prettyStringStruct(v) }
-func (v *MemberRepresentation) String() string                      { return prettyStringStruct(v) }
-func (v *OrganizationDomainRepresentation) String() string          { return prettyStringStruct(v) }
-func (v *OrganizationRepresentation) String() string                { return prettyStringStruct(v) }
-func (v *GetOrganizationMembersParams) String() string              { return prettyStringStruct(v) }
-func (v *GetOrganizationCountParams) String() string                { return prettyStringStruct(v) }
-func (v *GetOrganizationInvitationsParams) String() string          { return prettyStringStruct(v) }
-func (v *GetOrganizationGroupsParams) String() string               { return prettyStringStruct(v) }
-func (v *GetOrganizationGroupSubgroupsParams) String() string       { return prettyStringStruct(v) }
-func (v *OrganizationInvitationRepresentation) String() string      { return prettyStringStruct(v) }
-func (v *UnmanagedAttributePolicy) String() string                  { return prettyStringStruct(v) }
-func (v *UserProfileAttribute) String() string                      { return prettyStringStruct(v) }
-func (v *UserProfileAttributePermissions) String() string           { return prettyStringStruct(v) }
-func (v *UserProfileAttributeRequired) String() string              { return prettyStringStruct(v) }
-func (v *UserProfileAttributeSelector) String() string              { return prettyStringStruct(v) }
-func (v *UserProfileConfig) String() string                         { return prettyStringStruct(v) }
-func (v *UserProfileGroup) String() string                          { return prettyStringStruct(v) }
+func (v *CertResponseKey) String() string                 { _ = "STUB: not implemented"; return "" }
+func (v *CertResponse) String() string                    { _ = "STUB: not implemented"; return "" }
+func (v *IssuerResponse) String() string                  { _ = "STUB: not implemented"; return "" }
+func (v *ResourcePermission) String() string              { _ = "STUB: not implemented"; return "" }
+func (v *PermissionResource) String() string              { _ = "STUB: not implemented"; return "" }
+func (v *PermissionScope) String() string                 { _ = "STUB: not implemented"; return "" }
+func (v *IntroSpectTokenResult) String() string           { _ = "STUB: not implemented"; return "" }
+func (v *User) String() string                            { _ = "STUB: not implemented"; return "" }
+func (v *SetPasswordRequest) String() string              { _ = "STUB: not implemented"; return "" }
+func (v *Component) String() string                       { _ = "STUB: not implemented"; return "" }
+func (v *KeyStoreConfig) String() string                  { _ = "STUB: not implemented"; return "" }
+func (v *ActiveKeys) String() string                      { _ = "STUB: not implemented"; return "" }
+func (v *Key) String() string                             { _ = "STUB: not implemented"; return "" }
+func (v *Attributes) String() string                      { _ = "STUB: not implemented"; return "" }
+func (v *Access) String() string                          { _ = "STUB: not implemented"; return "" }
+func (v *UserGroup) String() string                       { _ = "STUB: not implemented"; return "" }
+func (v *GetUsersParams) String() string                  { _ = "STUB: not implemented"; return "" }
+func (v *GetComponentsParams) String() string             { _ = "STUB: not implemented"; return "" }
+func (v *ExecuteActionsEmail) String() string             { _ = "STUB: not implemented"; return "" }
+func (v *Group) String() string                           { _ = "STUB: not implemented"; return "" }
+func (v *GroupsCount) String() string                     { _ = "STUB: not implemented"; return "" }
+func (obj *GetGroupsParams) String() string               { _ = "STUB: not implemented"; return "" }
+func (v *CompositesRepresentation) String() string        { _ = "STUB: not implemented"; return "" }
+func (v *Role) String() string                            { _ = "STUB: not implemented"; return "" }
+func (v *GetRoleParams) String() string                   { _ = "STUB: not implemented"; return "" }
+func (v *ClientMappingsRepresentation) String() string    { _ = "STUB: not implemented"; return "" }
+func (v *MappingsRepresentation) String() string          { _ = "STUB: not implemented"; return "" }
+func (v *ClientScope) String() string                     { _ = "STUB: not implemented"; return "" }
+func (v *ClientScopeAttributes) String() string           { _ = "STUB: not implemented"; return "" }
+func (v *ProtocolMappers) String() string                 { _ = "STUB: not implemented"; return "" }
+func (v *ProtocolMappersConfig) String() string           { _ = "STUB: not implemented"; return "" }
+func (v *Client) String() string                          { _ = "STUB: not implemented"; return "" }
+func (v *ResourceServerRepresentation) String() string    { _ = "STUB: not implemented"; return "" }
+func (v *RoleDefinition) String() string                  { _ = "STUB: not implemented"; return "" }
+func (v *PolicyRepresentation) String() string            { _ = "STUB: not implemented"; return "" }
+func (v *RolePolicyRepresentation) String() string        { _ = "STUB: not implemented"; return "" }
+func (v *JSPolicyRepresentation) String() string          { _ = "STUB: not implemented"; return "" }
+func (v *ClientPolicyRepresentation) String() string      { _ = "STUB: not implemented"; return "" }
+func (v *TimePolicyRepresentation) String() string        { _ = "STUB: not implemented"; return "" }
+func (v *UserPolicyRepresentation) String() string        { _ = "STUB: not implemented"; return "" }
+func (v *AggregatedPolicyRepresentation) String() string  { _ = "STUB: not implemented"; return "" }
+func (v *GroupPolicyRepresentation) String() string       { _ = "STUB: not implemented"; return "" }
+func (v *GroupDefinition) String() string                 { _ = "STUB: not implemented"; return "" }
+func (v *ResourceRepresentation) String() string          { _ = "STUB: not implemented"; return "" }
+func (v *ResourceOwnerRepresentation) String() string     { _ = "STUB: not implemented"; return "" }
+func (v *ScopeRepresentation) String() string             { _ = "STUB: not implemented"; return "" }
+func (v *ProtocolMapperRepresentation) String() string    { _ = "STUB: not implemented"; return "" }
+func (v *GetClientsParams) String() string                { _ = "STUB: not implemented"; return "" }
+func (v *UserInfoAddress) String() string                 { _ = "STUB: not implemented"; return "" }
+func (v *UserInfo) String() string                        { _ = "STUB: not implemented"; return "" }
+func (v *RolesRepresentation) String() string             { _ = "STUB: not implemented"; return "" }
+func (v *RealmRepresentation) String() string             { _ = "STUB: not implemented"; return "" }
+func (v *MultiValuedHashMap) String() string              { _ = "STUB: not implemented"; return "" }
+func (t *TokenOptions) String() string                    { _ = "STUB: not implemented"; return "" }
+func (t *RequestingPartyTokenOptions) String() string     { _ = "STUB: not implemented"; return "" }
+func (v *RequestingPartyPermission) String() string       { _ = "STUB: not implemented"; return "" }
+func (v *UserSessionRepresentation) String() string       { _ = "STUB: not implemented"; return "" }
+func (v *SystemInfoRepresentation) String() string        { _ = "STUB: not implemented"; return "" }
+func (v *MemoryInfoRepresentation) String() string        { _ = "STUB: not implemented"; return "" }
+func (v *ServerInfoRepresentation) String() string        { _ = "STUB: not implemented"; return "" }
+func (v *FederatedIdentityRepresentation) String() string { _ = "STUB: not implemented"; return "" }
+func (v *IdentityProviderRepresentation) String() string  { _ = "STUB: not implemented"; return "" }
+func (v *GetResourceParams) String() string               { _ = "STUB: not implemented"; return "" }
+func (v *GetScopeParams) String() string                  { _ = "STUB: not implemented"; return "" }
+func (v *GetPolicyParams) String() string                 { _ = "STUB: not implemented"; return "" }
+func (v *GetPermissionParams) String() string             { _ = "STUB: not implemented"; return "" }
+func (v *GetUsersByRoleParams) String() string            { _ = "STUB: not implemented"; return "" }
+func (v *PermissionRepresentation) String() string        { _ = "STUB: not implemented"; return "" }
+func (v *CreatePermissionTicketParams) String() string    { _ = "STUB: not implemented"; return "" }
+func (v *PermissionTicketDescriptionRepresentation) String() string {
+	_ = "STUB: not implemented"
+	return ""
+}
+func (v *AccessRepresentation) String() string { _ = "STUB: not implemented"; return "" }
+func (v *PermissionTicketResponseRepresentation) String() string {
+	_ = "STUB: not implemented"
+	return ""
+}
+func (v *PermissionTicketRepresentation) String() string { _ = "STUB: not implemented"; return "" }
+func (v *PermissionTicketPermissionRepresentation) String() string {
+	_ = "STUB: not implemented"
+	return ""
+}
+func (v *PermissionGrantParams) String() string { _ = "STUB: not implemented"; return "" }
+func (v *PermissionGrantResponseRepresentation) String() string {
+	_ = "STUB: not implemented"
+	return ""
+}
+func (v *GetUserPermissionParams) String() string      { _ = "STUB: not implemented"; return "" }
+func (v *ResourcePolicyRepresentation) String() string { _ = "STUB: not implemented"; return "" }
+func (v *GetResourcePoliciesParams) String() string    { _ = "STUB: not implemented"; return "" }
+func (v *CredentialRepresentation) String() string     { _ = "STUB: not implemented"; return "" }
+func (v *RequiredActionProviderRepresentation) String() string {
+	_ = "STUB: not implemented"
+	return ""
+}
+func (v *BruteForceStatus) String() string                    { _ = "STUB: not implemented"; return "" }
+func (v *GetClientUserSessionsParams) String() string         { _ = "STUB: not implemented"; return "" }
+func (v *GetOrganizationsParams) String() string              { _ = "STUB: not implemented"; return "" }
+func (v *OrganizationInviteUserParams) String() string        { _ = "STUB: not implemented"; return "" }
+func (v *GetMembersParams) String() string                    { _ = "STUB: not implemented"; return "" }
+func (v *MembershipType) String() string                      { _ = "STUB: not implemented"; return "" }
+func (v *MemberRepresentation) String() string                { _ = "STUB: not implemented"; return "" }
+func (v *OrganizationDomainRepresentation) String() string    { _ = "STUB: not implemented"; return "" }
+func (v *OrganizationRepresentation) String() string          { _ = "STUB: not implemented"; return "" }
+func (v *GetOrganizationMembersParams) String() string        { _ = "STUB: not implemented"; return "" }
+func (v *GetOrganizationCountParams) String() string          { _ = "STUB: not implemented"; return "" }
+func (v *GetOrganizationInvitationsParams) String() string    { _ = "STUB: not implemented"; return "" }
+func (v *GetOrganizationGroupsParams) String() string         { _ = "STUB: not implemented"; return "" }
+func (v *GetOrganizationGroupSubgroupsParams) String() string { _ = "STUB: not implemented"; return "" }
+func (v *OrganizationInvitationRepresentation) String() string {
+	_ = "STUB: not implemented"
+	return ""
+}
+func (v *UnmanagedAttributePolicy) String() string        { _ = "STUB: not implemented"; return "" }
+func (v *UserProfileAttribute) String() string            { _ = "STUB: not implemented"; return "" }
+func (v *UserProfileAttributePermissions) String() string { _ = "STUB: not implemented"; return "" }
+func (v *UserProfileAttributeRequired) String() string    { _ = "STUB: not implemented"; return "" }
+func (v *UserProfileAttributeSelector) String() string    { _ = "STUB: not implemented"; return "" }
+func (v *UserProfileConfig) String() string               { _ = "STUB: not implemented"; return "" }
+func (v *UserProfileGroup) String() string                { _ = "STUB: not implemented"; return "" }
